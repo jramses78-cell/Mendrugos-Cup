@@ -1,4 +1,737 @@
-<!DOCTYPE html>
+<!<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mendrugo's Cup 2026/2027</title>
+  <style>
+    :root {
+      --bg: #07130f;
+      --card: #0d1f19;
+      --card-2: #122921;
+      --border: #1d3f33;
+      --text: #eef7f3;
+      --muted: #93b3a6;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f2920 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px 12px 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--card) 0%, var(--card-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6ee7b7;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #d1fae5;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04130d;
+      border-color: var(--accent);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td.left, th.left { text-align: left; }
+
+    .pos-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: var(--accent-soft);
+      color: #6ee7b7;
+    }
+
+    .pos-last {
+      background: var(--danger-soft);
+      color: #fca5a5;
+    }
+
+    .player-name {
+      font-weight: 700;
+      display: block;
+    }
+
+    .player-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .pts-bold {
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .round-selector {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .round-btn {
+      flex: 0 0 auto;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .round-btn.active {
+      background: var(--accent-soft);
+      color: #6ee7b7;
+      border-color: var(--accent);
+    }
+
+    .match-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .team-home { text-align: left; font-weight: 700; }
+    .team-away { text-align: right; font-weight: 700; }
+
+    .score-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 800;
+      color: #6ee7b7;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+
+    .pts-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .rest-box {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .rules-list {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .rules-list li { margin-bottom: 7px; }
+    .rules-list strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badge">Portal Oficial · Solo Lectura</div>
+      <h1 id="tourTitle">Mendrugo's Cup 2026/2027</h1>
+      <p class="subtitle">Fase de Grupos (J10–J19 LaLiga) · Ordenación: Ptos → Dif → P. tot.</p>
+      <div class="status-pill" id="statusLabel"></div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="standings">Clasificaciones</button>
+      <button class="tab-btn" data-tab="rounds">Jornadas y Puntos</button>
+      <button class="tab-btn" data-tab="rules">Cuadro y Reglas</button>
+    </nav>
+
+    <section id="tab-standings" class="panel active">
+      <div id="standingsContainer"></div>
+    </section>
+
+    <section id="tab-rounds" class="panel">
+      <div class="round-selector" id="roundButtons"></div>
+      <div id="roundDetail"></div>
+    </section>
+
+    <section id="tab-rules" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Criterios de Clasificación y Puntuación</span>
+          <span class="chip">Reglamento FFM</span>
+        </div>
+        <ul class="rules-list">
+          <li><strong>Puntos de Copa:</strong> Victoria = 3 pts · Empate = 1 pt · Derrota = 0 pts.</li>
+          <li><strong>Desempate oficial:</strong> 1.º Puntos de Copa (Ptos) → 2.º Diferencia de Goles (Dif) → 3.º Puntos Fantasy Totales (P. tot.).</li>
+          <li><strong>Descansos:</strong> El participante que descansa en una jornada no disputa partido de copa en esa ronda.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Tabla Oficial de Conversión Puntos a Goles</span>
+          <span class="chip">Goles FFM</span>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width: 320px;">
+            <thead>
+              <tr>
+                <th class="left">Puntos Fantasy</th>
+                <th>Goles FFM</th>
+              </tr>
+            </thead>
+            <tbody id="goalTableBody"></tbody>
+          </table>
+        </div>
+        <p class="player-note" style="margin-top: 10px;">
+          A partir de 100 pts: cada +15 pts adicionales suma +1 gol extra (101 pts = 8 goles, 116 pts = 9 goles, 131 pts = 10 goles).
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CUP_DATA = {
+      tournament: "Mendrugo's Cup 2026/2027",
+      statusLabel: "Clasificación Oficial tras J6 (J15 de LaLiga · 6 Dic) — Pendiente de incorporar J7+",
+      selectedRound: 6,
+      goalTable: [
+        { label: "0–20 pts", goals: 0 },
+        { label: "21–30 pts", goals: 1 },
+        { label: "31–40 pts", goals: 2 },
+        { label: "41–50 pts", goals: 3 },
+        { label: "51–60 pts", goals: 4 },
+        { label: "61–70 pts", goals: 5 },
+        { label: "71–85 pts", goals: 6 },
+        { label: "86–100 pts", goals: 7 }
+      ],
+      standings: {
+        groupA: [
+          { name: "PBSAUL", j: 5, pts: 13, gf: 21, gc: 14, dif: 7, pTot: 288, note: "", pos: 1 },
+          { name: "PATOLUCAS", j: 4, pts: 6, gf: 14, gc: 12, dif: 2, pTot: 217, note: "Descansa en J15", pos: 2 },
+          { name: "4PECARU", j: 5, pts: 6, gf: 13, gc: 18, dif: -5, pTot: 209, note: "", pos: 3 },
+          { name: "JRAMSES", j: 5, pts: 5, gf: 17, gc: 20, dif: -3, pTot: 246, note: "", pos: 4 },
+          { name: "TOCATU03", j: 5, pts: 4, gf: 15, gc: 19, dif: -4, pTot: 230, note: "", pos: 5 }
+        ],
+        groupB: [
+          { name: "HECTOR", j: 5, pts: 11, gf: 21, gc: 11, dif: 10, pTot: 293, note: "", pos: 1 },
+          { name: "PABLO JOSE SAINZ", j: 5, pts: 9, gf: 14, gc: 16, dif: -2, pTot: 215, note: "", pos: 2 },
+          { name: "JUANJO", j: 5, pts: 7, gf: 13, gc: 14, dif: -1, pTot: 212, note: "", pos: 3 },
+          { name: "MIGUELSANDOVAL", j: 4, pts: 6, gf: 18, gc: 15, dif: 3, pTot: 251, note: "Descansa en J15", pos: 4 },
+          { name: "PABLO SERRANO", j: 5, pts: 1, gf: 5, gc: 15, dif: -10, pTot: 103, note: "", pos: 5 }
+        ]
+      },
+      rounds: [
+        {
+          cupRound: 1, ligaRound: "J10", date: "25 Oct 2026", status: "Confirmada",
+          groupA: {
+            matches: [
+              { home: "TOCATU03", away: "JRAMSES", homePts: 45, awayPts: 39 },
+              { home: "PBSAUL", away: "4PECARU", homePts: 66, awayPts: 47 }
+            ],
+            rest: { player: "PATOLUCAS", pts: 66 }
+          },
+          groupB: {
+            matches: [
+              { home: "HECTOR", away: "PABLO SERRANO", homePts: 50, awayPts: 7 },
+              { home: "JUANJO", away: "PABLO JOSE SAINZ", homePts: 50, awayPts: 32 }
+            ],
+            rest: { player: "MIGUELSANDOVAL", pts: 70 }
+          }
+        },
+        {
+          cupRound: 2, ligaRound: "J11", date: "1 Nov 2026", status: "Confirmada",
+          groupA: {
+            matches: [
+              { home: "PBSAUL", away: "4PECARU", homePts: 54, awayPts: 53 },
+              { home: "PATOLUCAS", away: "TOCATU03", homePts: 50, awayPts: 36 }
+            ],
+            rest: { player: "JRAMSES", pts: 27 }
+          },
+          groupB: {
+            matches: [
+              { home: "JUANJO", away: "PABLO JOSE SAINZ", homePts: 36, awayPts: 27 },
+              { home: "MIGUELSANDOVAL", away: "HECTOR", homePts: 69, awayPts: 75 }
+            ],
+            rest: { player: "PABLO SERRANO", pts: 49 }
+          }
+        },
+        {
+          cupRound: 3, ligaRound: "J12", date: "8 Nov 2026", status: "Confirmada",
+          groupA: {
+            matches: [
+              { home: "PATOLUCAS", away: "TOCATU03", homePts: 50, awayPts: 44 },
+              { home: "4PECARU", away: "JRAMSES", homePts: 34, awayPts: 42 }
+            ],
+            rest: { player: "PBSAUL", pts: 78 }
+          },
+          groupB: {
+            matches: [
+              { home: "MIGUELSANDOVAL", away: "HECTOR", homePts: 57, awayPts: 48 },
+              { home: "PABLO JOSE SAINZ", away: "PABLO SERRANO", homePts: 64, awayPts: 42 }
+            ],
+            rest: { player: "JUANJO", pts: 45 }
+          }
+        },
+        {
+          cupRound: 4, ligaRound: "J13", date: "22 Nov 2026", status: "Confirmada",
+          groupA: {
+            matches: [
+              { home: "JRAMSES", away: "4PECARU", homePts: 46, awayPts: 39 },
+              { home: "PATOLUCAS", away: "PBSAUL", homePts: 77, awayPts: 49 }
+            ],
+            rest: { player: "TOCATU03", pts: 49 }
+          },
+          groupB: {
+            matches: [
+              { home: "PABLO SERRANO", away: "PABLO JOSE SAINZ", homePts: 36, awayPts: 53 },
+              { home: "MIGUELSANDOVAL", away: "JUANJO", homePts: 70, awayPts: 50 }
+            ],
+            rest: { player: "HECTOR", pts: 36 }
+          }
+        },
+        {
+          cupRound: 5, ligaRound: "J14", date: "29 Nov 2026", status: "Confirmada",
+          groupA: {
+            matches: [
+              { home: "PATOLUCAS", away: "JRAMSES", homePts: 40, awayPts: 56 },
+              { home: "TOCATU03", away: "PBSAUL", homePts: 45, awayPts: 56 }
+            ],
+            rest: { player: "4PECARU", pts: 36 }
+          },
+          groupB: {
+            matches: [
+              { home: "MIGUELSANDOVAL", away: "PABLO SERRANO", homePts: 55, awayPts: 0 },
+              { home: "HECTOR", away: "JUANJO", homePts: 71, awayPts: 35 }
+            ],
+            rest: { player: "PABLO JOSE SAINZ", pts: 40 }
+          }
+        },
+        {
+          cupRound: 6, ligaRound: "J15", date: "6 Dic 2026", status: "Confirmada",
+          groupA: {
+            matches: [
+              { home: "PBSAUL", away: "4PECARU", homePts: 63, awayPts: 36 },
+              { home: "TOCATU03", away: "JRAMSES", homePts: 60, awayPts: 63 }
+            ],
+            rest: { player: "PATOLUCAS", pts: 52 }
+          },
+          groupB: {
+            matches: [
+              { home: "JUANJO", away: "PABLO JOSE SAINZ", homePts: 41, awayPts: 39 },
+              { home: "HECTOR", away: "PABLO SERRANO", homePts: 49, awayPts: 18 }
+            ],
+            rest: { player: "MIGUELSANDOVAL", pts: 54 }
+          }
+        },
+        {
+          cupRound: 7, ligaRound: "J16", date: "13 Dic 2026", status: "Programada",
+          groupA: {
+            matches: [
+              { home: "PATOLUCAS", away: "TOCATU03", homePts: null, awayPts: null },
+              { home: "PBSAUL", away: "4PECARU", homePts: null, awayPts: null }
+            ],
+            rest: { player: "JRAMSES", pts: null }
+          },
+          groupB: {
+            matches: [
+              { home: "MIGUELSANDOVAL", away: "HECTOR", homePts: null, awayPts: null },
+              { home: "PABLO JOSE SAINZ", away: "JUANJO", homePts: null, awayPts: null }
+            ],
+            rest: { player: "PABLO SERRANO", pts: null }
+          }
+        },
+        {
+          cupRound: 8, ligaRound: "J17", date: "20 Dic 2026", status: "Programada",
+          groupA: {
+            matches: [
+              { home: "4PECARU", away: "JRAMSES", homePts: null, awayPts: null },
+              { home: "PATOLUCAS", away: "TOCATU03", homePts: null, awayPts: null }
+            ],
+            rest: { player: "PBSAUL", pts: null }
+          },
+          groupB: {
+            matches: [
+              { home: "PABLO JOSE SAINZ", away: "PABLO SERRANO", homePts: null, awayPts: null },
+              { home: "MIGUELSANDOVAL", away: "HECTOR", homePts: null, awayPts: null }
+            ],
+            rest: { player: "JUANJO", pts: null }
+          }
+        },
+        {
+          cupRound: 9, ligaRound: "J18", date: "3 Ene 2027", status: "Programada",
+          groupA: {
+            matches: [
+              { home: "PATOLUCAS", away: "PBSAUL", homePts: null, awayPts: null },
+              { home: "JRAMSES", away: "4PECARU", homePts: null, awayPts: null }
+            ],
+            rest: { player: "TOCATU03", pts: null }
+          },
+          groupB: {
+            matches: [
+              { home: "MIGUELSANDOVAL", away: "JUANJO", homePts: null, awayPts: null },
+              { home: "PABLO SERRANO", away: "PABLO JOSE SAINZ", homePts: null, awayPts: null }
+            ],
+            rest: { player: "HECTOR", pts: null }
+          }
+        },
+        {
+          cupRound: 10, ligaRound: "J19", date: "10 Ene 2027", status: "Programada",
+          groupA: {
+            matches: [
+              { home: "TOCATU03", away: "PBSAUL", homePts: null, awayPts: null },
+              { home: "PATOLUCAS", away: "JRAMSES", homePts: null, awayPts: null }
+            ],
+            rest: { player: "4PECARU", pts: null }
+          },
+          groupB: {
+            matches: [
+              { home: "HECTOR", away: "JUANJO", homePts: null, awayPts: null },
+              { home: "MIGUELSANDOVAL", away: "PABLO SERRANO", homePts: null, awayPts: null }
+            ],
+            rest: { player: "PABLO JOSE SAIZ PEREZ", pts: null }
+          }
+        }
+      ]
+    };
+
+    function ptsToGoals(pts) {
+      if (pts === null || pts === undefined) return "-";
+      if (pts <= 20) return 0;
+      if (pts <= 30) return 1;
+      if (pts <= 40) return 2;
+      if (pts <= 50) return 3;
+      if (pts <= 60) return 4;
+      if (pts <= 70) return 5;
+      if (pts <= 85) return 6;
+      if (pts <= 100) return 7;
+      return 7 + Math.floor((pts - 101) / 15) + 1;
+    }
+
+    function sortStandings(list) {
+      return [...list].sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        const difA = a.dif ?? (a.gf - a.gc);
+        const difB = b.dif ?? (b.gf - b.gc);
+        if (difB !== difA) return difB - difA;
+        return (b.pTot ?? 0) - (a.pTot ?? 0);
+      });
+    }
+
+    function renderStandings() {
+      const container = document.getElementById("standingsContainer");
+      const groups = [
+        { key: "groupA", title: "Grupo A" },
+        { key: "groupB", title: "Grupo B" }
+      ];
+
+      container.innerHTML = groups.map(g => {
+        const rows = sortStandings(CUP_DATA.standings[g.key] || []);
+        const htmlRows = rows.map((p, idx) => {
+          const pos = idx + 1;
+          const dif = p.dif ?? (p.gf - p.gc);
+          const difFmt = dif > 0 ? `+${dif}` : `${dif}`;
+          const isLast = pos === rows.length;
+          return `
+            <tr>
+              <td><span class="pos-badge ${isLast ? "pos-last" : ""}">${pos}</span></td>
+              <td class="left">
+                <span class="player-name">${p.name}</span>
+                ${p.note ? `<span class="player-note">${p.note}</span>` : ""}
+              </td>
+              <td>${p.j}</td>
+              <td class="pts-bold">${p.pts}</td>
+              <td>${difFmt}</td>
+              <td>${p.gf}</td>
+              <td>${p.gc}</td>
+              <td>${p.pTot}</td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">${g.title}</span>
+              <span class="chip">${rows.length} Participantes</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pos</th>
+                    <th class="left">Participante</th>
+                    <th>J</th>
+                    <th>Ptos</th>
+                    <th>Dif</th>
+                    <th>GF</th>
+                    <th>GC</th>
+                    <th>P. tot.</th>
+                  </tr>
+                </thead>
+                <tbody>${htmlRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let activeRoundNum = CUP_DATA.selectedRound || 6;
+
+    function renderRounds() {
+      const btnsEl = document.getElementById("roundButtons");
+      const detailEl = document.getElementById("roundDetail");
+
+      btnsEl.innerHTML = CUP_DATA.rounds.map(r => `
+        <button class="round-btn ${r.cupRound === activeRoundNum ? "active" : ""}" data-round="${r.cupRound}">
+          ${r.ligaRound} · ${r.date.split(" ").slice(0, 2).join(" ")}
+        </button>
+      `).join("");
+
+      btnsEl.querySelectorAll(".round-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeRoundNum = Number(btn.dataset.round);
+          renderRounds();
+        });
+      });
+
+      const r = CUP_DATA.rounds.find(x => x.cupRound === activeRoundNum) || CUP_DATA.rounds[0];
+
+      const renderGroupBlock = (label, block) => {
+        const matchesHtml = (block.matches || []).map(m => {
+          const hg = ptsToGoals(m.homePts);
+          const ag = ptsToGoals(m.awayPts);
+          const scoreText = (hg === "-" || ag === "-") ? "vs" : `${hg} – ${ag}`;
+          const hPtsText = m.homePts === null ? "—" : `${m.homePts} pts`;
+          const aPtsText = m.awayPts === null ? "—" : `${m.awayPts} pts`;
+          return `
+            <div class="match-box">
+              <div class="match-row">
+                <span class="team-home">${m.home}</span>
+                <span class="score-pill">${scoreText}</span>
+                <span class="team-away">${m.away}</span>
+              </div>
+              <div class="pts-sub">
+                <span>${hPtsText}</span>
+                <span>${aPtsText}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const restPtsText = block.rest?.pts === null || block.rest?.pts === undefined ? "" : ` (${block.rest.pts} pts Fantasy · ${ptsToGoals(block.rest.pts)} goles)`;
+        return `
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">${label}</span>
+              <span class="chip">Duelos</span>
+            </div>
+            ${matchesHtml}
+            <div class="rest-box">
+              <strong>Descansa:</strong> ${block.rest?.player || "—"}${restPtsText}
+            </div>
+          </div>
+        `;
+      };
+
+      detailEl.innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">${r.ligaRound} de LaLiga (${r.date})</span>
+            <span class="chip">${r.status}</span>
+          </div>
+          <div class="grid-2">
+            ${renderGroupBlock("Grupo A", r.groupA)}
+            ${renderGroupBlock("Grupo B", r.groupB)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRulesTable() {
+      const tbody = document.getElementById("goalTableBody");
+      tbody.innerHTML = CUP_DATA.goalTable.map(row => `
+        <tr>
+          <td class="left">${row.label}</td>
+          <td class="pts-bold">${row.goals}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    document.getElementById("tourTitle").textContent = CUP_DATA.tournament;
+    document.getElementById("statusLabel").textContent = CUP_DATA.statusLabel;
+    renderStandings();
+    renderRounds();
+    renderRulesTable();
+  </script>
+</body>
+</html>
+ html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
