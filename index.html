@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mendrugo's Cup 2026/2027</title>
+  <meta name="description" content="Clasificación, jornadas y cuadro de eliminatorias de la Mendrugo's Cup 2026/2027, el torneo de la comunidad de Futmondo." />
+  <meta name="theme-color" content="#07130f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mendrugo's Cup 2026/2027" />
+  <meta property="og:description" content="Clasificación, jornadas y cuadro de eliminatorias de la Mendrugo's Cup 2026/2027." />
+  <meta property="og:url" content="https://jramses78-cell.github.io/Mendrugos-Cup/" />
+  <meta property="og:image" content="https://jramses78-cell.github.io/Mendrugos-Cup/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mendrugo's Cup 2026/2027" />
+  <meta name="twitter:description" content="Clasificación, jornadas y cuadro de eliminatorias de la Mendrugo's Cup 2026/2027." />
+  <meta name="twitter:image" content="https://jramses78-cell.github.io/Mendrugos-Cup/og-image.svg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f19'/%3E%3Cpath d='M18 14h28v6c0 10-6 17-14 17S18 30 18 20z' fill='%2310b981'/%3E%3Cpath d='M18 18H10c0 8 4 13 10 14M46 18h8c0 8-4 13-10 14' stroke='%23f59e0b' stroke-width='4' fill='none'/%3E%3Crect x='29' y='37' width='6' height='8' fill='%23f59e0b'/%3E%3Crect x='22' y='45' width='20' height='5' rx='2' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #07130f;
@@ -66,6 +78,9 @@
     }
 
     .tabs {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
@@ -313,6 +328,84 @@
       margin-bottom: 2px;
     }
     .leg-head span { min-width: 34px; text-align: center; }
+
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .player-cell { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .player-cell .player-name { overflow-wrap: anywhere; }
+    tr.cut-line td { border-bottom: 2px solid rgba(239, 68, 68, 0.75); }
+    tr.zone-out td { opacity: 0.72; }
+    .zone-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .zone-dot {
+      display: inline-block;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    .zone-dot.in { background: var(--accent); }
+    .zone-dot.out { background: var(--danger); }
+    .team-home, .team-away { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .team-away { flex-direction: row-reverse; }
+    .team-home .team-label, .team-away .team-label { overflow-wrap: anywhere; }
+    .winner { color: #ffffff; }
+    .winner .team-label { font-weight: 800; }
+    .loser { opacity: 0.55; }
+    .bracket-name { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+    .bracket-team-line.winner .bracket-seed { color: #6ee7b7; }
+    .leg-scores .global-pill {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.10);
+    }
+    .bracket-team-line.winner .global-pill {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #1c1005;
+    }
+    .rest-box .avatar { width: 24px; height: 24px; font-size: 0.62rem; vertical-align: -7px; margin-right: 6px; }
+
+    @media (max-width: 600px) {
+      body { padding: 12px 8px 40px; }
+      .card { padding: 12px; }
+      .header { padding: 14px; }
+      .tabs { top: 6px; }
+      .tab-btn { padding: 10px 4px; font-size: 0.8rem; }
+      table { min-width: 0; font-size: 0.82rem; }
+      th, td { padding: 8px 4px; }
+      th:nth-child(6), td:nth-child(6),
+      th:nth-child(7), td:nth-child(7) { display: none; }
+      .avatar { width: 26px; height: 26px; font-size: 0.64rem; }
+      .player-cell { gap: 7px; }
+      .match-row { gap: 6px; font-size: 0.84rem; }
+      .team-home, .team-away { gap: 6px; }
+      .bracket-team-line { gap: 8px; font-size: 0.86rem; }
+      .leg-scores { gap: 4px; }
+      .leg-scores .score-pill { min-width: 30px; }
+      .leg-head { gap: 4px; }
+      .leg-head span { min-width: 30px; }
+    }
 
     .bracket-final {
       border-color: rgba(16, 185, 129, 0.55);
@@ -618,6 +711,44 @@
       return 7 + Math.floor((p - 101) / 15) + 1;
     }
 
+    const AVATAR_COLORS = ["#059669", "#2563eb", "#9333ea", "#db2777", "#ea580c", "#0891b2", "#65a30d", "#b45309", "#4f46e5", "#be123c"];
+
+    function avatarHtml(name) {
+      const label = String(name || "").trim();
+      if (!label || label.startsWith("Ganador")) {
+        return `<span class="avatar" style="background:#334155" aria-hidden="true">?</span>`;
+      }
+      const tokens = label.split(/[^A-Za-zÀ-ÿ0-9]+/).filter(Boolean);
+      const initials = (tokens.length >= 2
+        ? tokens[0][0] + tokens[1][0]
+        : label.replace(/[^A-Za-zÀ-ÿ0-9]/g, "").slice(0, 2)).toUpperCase();
+      let hash = 0;
+      for (let i = 0; i < label.length; i++) hash = (hash * 31 + label.charCodeAt(i)) >>> 0;
+      const color = AVATAR_COLORS[hash % AVATAR_COLORS.length];
+      return `<span class="avatar" style="background:${color}" aria-hidden="true">${initials}</span>`;
+    }
+
+    function nextGoalHint(pts) {
+      if (pts === null || pts === undefined) return "";
+      const p = Number(pts);
+      const thresholds = [21, 31, 41, 51, 61, 71, 86, 101];
+      let next = thresholds.find(t => p < t);
+      if (next === undefined) next = 101 + (Math.floor((p - 101) / 15) + 1) * 15;
+      const falta = next - p;
+      return ` · a ${falta} del sig. gol`;
+    }
+
+    function globalOf(ida, vuelta) {
+      return (ida === null || ida === undefined || vuelta === null || vuelta === undefined) ? null : ida + vuelta;
+    }
+
+    function tieClasses(topIda, topVuelta, botIda, botVuelta) {
+      const tg = globalOf(topIda, topVuelta);
+      const bg = globalOf(botIda, botVuelta);
+      if (tg === null || bg === null || tg === bg) return ["", ""];
+      return tg > bg ? ["winner", "loser"] : ["loser", "winner"];
+    }
+
     function computeGroupStandings(players) {
       const stats = {};
       players.forEach(name => {
@@ -699,12 +830,18 @@
           const pos = idx + 1;
           const difFmt = p.dif > 0 ? `+${p.dif}` : `${p.dif}`;
           const isLast = pos === rows.length;
+          const rowClass = pos === 4 ? "cut-line" : (isLast ? "zone-out" : "");
           return `
-            <tr>
+            <tr class="${rowClass}">
               <td><span class="pos-badge ${isLast ? "pos-last" : ""}">${pos}</span></td>
               <td class="left">
-                <span class="player-name">${p.name}</span>
-                ${p.note ? `<span class="player-note">${p.note}</span>` : ""}
+                <div class="player-cell">
+                  ${avatarHtml(p.name)}
+                  <span>
+                    <span class="player-name">${p.name}</span>
+                    ${p.note ? `<span class="player-note">${p.note}</span>` : ""}
+                  </span>
+                </div>
               </td>
               <td>${p.j}</td>
               <td class="pts-bold">${p.pts}</td>
@@ -739,6 +876,10 @@
                 <tbody>${htmlRows}</tbody>
               </table>
             </div>
+            <p class="zone-legend">
+              <span><span class="zone-dot in"></span>1.º–4.º, zona de cuartos</span>
+              <span><span class="zone-dot out"></span>5.º, fuera de la zona por ahora</span>
+            </p>
           </div>
         `;
       }).join("");
@@ -770,14 +911,16 @@
           const hg = ptsToGoals(m.homePts);
           const ag = ptsToGoals(m.awayPts);
           const scoreText = (hg === null || ag === null) ? "vs" : `${hg} – ${ag}`;
-          const hPtsText = m.homePts === null ? "—" : `${m.homePts} pts`;
-          const aPtsText = m.awayPts === null ? "—" : `${m.awayPts} pts`;
+          const hPtsText = m.homePts === null ? "—" : `${m.homePts} pts${nextGoalHint(m.homePts)}`;
+          const aPtsText = m.awayPts === null ? "—" : `${m.awayPts} pts${nextGoalHint(m.awayPts)}`;
+          const homeCls = (hg === null || ag === null || hg === ag) ? "" : (hg > ag ? "winner" : "loser");
+          const awayCls = (hg === null || ag === null || hg === ag) ? "" : (ag > hg ? "winner" : "loser");
           return `
             <div class="match-box">
               <div class="match-row">
-                <span class="team-home">${m.home}</span>
+                <span class="team-home ${homeCls}">${avatarHtml(m.home)}<span class="team-label">${m.home}</span></span>
                 <span class="score-pill">${scoreText}</span>
-                <span class="team-away">${m.away}</span>
+                <span class="team-away ${awayCls}">${avatarHtml(m.away)}<span class="team-label">${m.away}</span></span>
               </div>
               <div class="pts-sub">
                 <span>${hPtsText}</span>
@@ -799,7 +942,7 @@
             </div>
             ${matchesHtml}
             <div class="rest-box">
-              <strong>Descansa:</strong> ${block.rest?.player || "—"}${restPtsText}
+              ${block.rest?.player ? avatarHtml(block.rest.player) : ""}<strong>Descansa:</strong> ${block.rest?.player || "—"}${restPtsText}
             </div>
           </div>
         `;
@@ -842,12 +985,13 @@
       const legHead = `<div class="leg-head"><span>Ida</span><span>Vuelta</span><span>Global</span></div>`;
       const legScores = (ida, vuelta) => {
         const global = (ida === null || ida === undefined || vuelta === null || vuelta === undefined) ? null : ida + vuelta;
-        return `<span class="leg-scores"><span class="score-pill">${fmtScore(ida)}</span><span class="score-pill">${fmtScore(vuelta)}</span><span class="score-pill">${fmtScore(global)}</span></span>`;
+        return `<span class="leg-scores"><span class="score-pill">${fmtScore(ida)}</span><span class="score-pill">${fmtScore(vuelta)}</span><span class="score-pill global-pill">${fmtScore(global)}</span></span>`;
       };
 
       const quartersHtml = (CUP_DATA.knockout.quarters || []).map(q => {
         const top = resolveSeed(q.topRef);
         const bot = resolveSeed(q.botRef);
+        const [topCls, botCls] = tieClasses(q.topIda, q.topVuelta, q.botIda, q.botVuelta);
         return `
           <div class="bracket-tie">
             <div class="bracket-tie-head">
@@ -855,48 +999,53 @@
               <span>Ida J21 · Vuelta J22</span>
             </div>
             ${legHead}
-            <div class="bracket-team-line">
-              <span>${top.name} <span class="bracket-seed">(${top.seed})</span></span>
+            <div class="bracket-team-line ${topCls}">
+              <span class="bracket-name">${avatarHtml(top.name)}<span>${top.name} <span class="bracket-seed">(${top.seed})</span></span></span>
               ${legScores(q.topIda, q.topVuelta)}
             </div>
-            <div class="bracket-team-line">
-              <span>${bot.name} <span class="bracket-seed">(${bot.seed})</span></span>
+            <div class="bracket-team-line ${botCls}">
+              <span class="bracket-name">${avatarHtml(bot.name)}<span>${bot.name} <span class="bracket-seed">(${bot.seed})</span></span></span>
               ${legScores(q.botIda, q.botVuelta)}
             </div>
           </div>
         `;
       }).join("");
 
-      const semisHtml = (CUP_DATA.knockout.semis || []).map(s => `
+      const semisHtml = (CUP_DATA.knockout.semis || []).map(s => {
+        const [topCls, botCls] = tieClasses(s.topIda, s.topVuelta, s.botIda, s.botVuelta);
+        return `
         <div class="bracket-tie">
           <div class="bracket-tie-head">
             <span>${s.label}</span>
             <span>Ida J24 · Vuelta J25</span>
           </div>
-          <div class="bracket-team-line">
-            <span>${s.topLabel}</span>
+          ${legHead}
+          <div class="bracket-team-line ${topCls}">
+            <span class="bracket-name">${avatarHtml(s.topLabel)}<span>${s.topLabel}</span></span>
             ${legScores(s.topIda, s.topVuelta)}
           </div>
-          <div class="bracket-team-line">
-            <span>${s.botLabel}</span>
+          <div class="bracket-team-line ${botCls}">
+            <span class="bracket-name">${avatarHtml(s.botLabel)}<span>${s.botLabel}</span></span>
             ${legScores(s.botIda, s.botVuelta)}
           </div>
         </div>
-      `).join("");
+      `; }).join("");
 
       const fin = CUP_DATA.knockout.final || { label: "Gran Final", topLabel: "Ganador Semi 1", botLabel: "Ganador Semi 2", topIda: null, topVuelta: null, botIda: null, botVuelta: null };
+      const [finTopCls, finBotCls] = tieClasses(fin.topIda, fin.topVuelta, fin.botIda, fin.botVuelta);
       const finalHtml = `
         <div class="bracket-tie bracket-final">
           <div class="bracket-tie-head">
             <span>${fin.label}</span>
             <span>Ida J34 · Vuelta J35</span>
           </div>
-          <div class="bracket-team-line">
-            <span>${fin.topLabel}</span>
+          ${legHead}
+          <div class="bracket-team-line ${finTopCls}">
+            <span class="bracket-name">${avatarHtml(fin.topLabel)}<span>${fin.topLabel}</span></span>
             ${legScores(fin.topIda, fin.topVuelta)}
           </div>
-          <div class="bracket-team-line">
-            <span>${fin.botLabel}</span>
+          <div class="bracket-team-line ${finBotCls}">
+            <span class="bracket-name">${avatarHtml(fin.botLabel)}<span>${fin.botLabel}</span></span>
             ${legScores(fin.botIda, fin.botVuelta)}
           </div>
         </div>
