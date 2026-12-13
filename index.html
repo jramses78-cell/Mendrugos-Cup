@@ -77,6 +77,8 @@
       border-radius: 10px;
     }
 
+    html { scroll-padding-top: 88px; }
+
     .tabs {
       position: sticky;
       top: 8px;
@@ -85,6 +87,13 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 16px;
+      padding: 6px;
+      background: rgba(7, 19, 15, 0.9);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(29, 63, 51, 0.85);
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .tab-btn {
@@ -108,6 +117,7 @@
     .panel.active { display: block; }
 
     .card {
+      scroll-margin-top: 88px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -182,9 +192,20 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding: 2px 2px 8px;
       margin-bottom: 14px;
+      scroll-padding-inline: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+      -webkit-overflow-scrolling: touch;
     }
+    .round-selector::-webkit-scrollbar { height: 6px; }
+    .round-selector::-webkit-scrollbar-track { background: transparent; }
+    .round-selector::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+    .round-selector::-webkit-scrollbar-thumb:hover { background: #2a5a49; }
 
     .round-btn {
       flex: 0 0 auto;
@@ -257,12 +278,20 @@
       gap: 12px;
     }
 
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .bracket-grid .bracket-tie { margin-bottom: 0; }
+
     .rules-list { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
     .rules-list li { margin-bottom: 7px; }
     .rules-list strong { color: var(--text); }
 
     .bracket-stage {
       margin-bottom: 14px;
+      scroll-margin-top: 88px;
     }
 
     .bracket-stage-title {
@@ -295,6 +324,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 5px 0;
       font-size: 0.9rem;
       font-weight: 700;
@@ -308,26 +338,37 @@
       font-size: 0.75rem;
       color: var(--muted);
       font-weight: 600;
+      white-space: nowrap;
     }
+    .bracket-player {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 6px;
+      min-width: 0;
+    }
+    .bracket-player-name { overflow-wrap: anywhere; }
 
     .leg-scores {
-      display: flex;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      gap: 8px;
       align-items: center;
       flex-shrink: 0;
     }
-    .leg-scores .score-pill { min-width: 34px; text-align: center; padding: 5px 6px; }
+    .leg-scores .score-pill { min-width: 0; text-align: center; padding: 5px 0; }
     .leg-head {
-      display: flex;
-      justify-content: flex-end;
-      gap: 6px;
-      font-size: 0.68rem;
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      gap: 8px;
+      justify-content: end;
+      font-size: 0.66rem;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 2px;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
     }
-    .leg-head span { min-width: 34px; text-align: center; }
+    .leg-head span { text-align: center; }
 
     .avatar {
       display: inline-flex;
@@ -372,7 +413,7 @@
     .winner { color: #ffffff; }
     .winner .team-label { font-weight: 800; }
     .loser { opacity: 0.55; }
-    .bracket-name { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+    .bracket-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .bracket-team-line.winner .bracket-seed { color: #6ee7b7; }
     .leg-scores .global-pill {
       border-color: rgba(245, 158, 11, 0.55);
@@ -386,9 +427,15 @@
     }
     .rest-box .avatar { width: 24px; height: 24px; font-size: 0.62rem; vertical-align: -7px; margin-right: 6px; }
 
+    @media (max-width: 700px) {
+      .bracket-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 600px) {
+      html { scroll-padding-top: 80px; }
       body { padding: 12px 8px 40px; }
-      .card { padding: 12px; }
+      .card { padding: 12px; scroll-margin-top: 80px; }
+      .bracket-stage { scroll-margin-top: 80px; }
       .header { padding: 14px; }
       .tabs { top: 6px; }
       .tab-btn { padding: 10px 4px; font-size: 0.8rem; }
@@ -401,10 +448,8 @@
       .match-row { gap: 6px; font-size: 0.84rem; }
       .team-home, .team-away { gap: 6px; }
       .bracket-team-line { gap: 8px; font-size: 0.86rem; }
-      .leg-scores { gap: 4px; }
-      .leg-scores .score-pill { min-width: 30px; }
-      .leg-head { gap: 4px; }
-      .leg-head span { min-width: 30px; }
+      .leg-scores { grid-template-columns: repeat(3, 40px); gap: 6px; }
+      .leg-head { grid-template-columns: repeat(3, 40px); gap: 6px; font-size: 0.62rem; }
     }
 
     .bracket-final {
@@ -887,6 +932,13 @@
 
     let activeRoundNum = CUP_DATA.selectedRound || 1;
 
+    function scrollActiveRoundIntoView() {
+      const activeBtn = document.querySelector("#roundButtons .round-btn.active");
+      if (activeBtn && activeBtn.offsetParent !== null) {
+        activeBtn.scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" });
+      }
+    }
+
     function renderRounds() {
       const btnsEl = document.getElementById("roundButtons");
       const detailEl = document.getElementById("roundDetail");
@@ -903,6 +955,7 @@
           renderRounds();
         });
       });
+      scrollActiveRoundIntoView();
 
       const r = CUP_DATA.rounds.find(x => x.cupRound === activeRoundNum) || CUP_DATA.rounds[0];
 
@@ -1000,11 +1053,11 @@
             </div>
             ${legHead}
             <div class="bracket-team-line ${topCls}">
-              <span class="bracket-name">${avatarHtml(top.name)}<span>${top.name} <span class="bracket-seed">(${top.seed})</span></span></span>
+              <span class="bracket-name">${avatarHtml(top.name)}<span class="bracket-player"><span class="bracket-player-name">${top.name}</span><span class="bracket-seed">(${top.seed})</span></span></span>
               ${legScores(q.topIda, q.topVuelta)}
             </div>
             <div class="bracket-team-line ${botCls}">
-              <span class="bracket-name">${avatarHtml(bot.name)}<span>${bot.name} <span class="bracket-seed">(${bot.seed})</span></span></span>
+              <span class="bracket-name">${avatarHtml(bot.name)}<span class="bracket-player"><span class="bracket-player-name">${bot.name}</span><span class="bracket-seed">(${bot.seed})</span></span></span>
               ${legScores(q.botIda, q.botVuelta)}
             </div>
           </div>
@@ -1021,11 +1074,11 @@
           </div>
           ${legHead}
           <div class="bracket-team-line ${topCls}">
-            <span class="bracket-name">${avatarHtml(s.topLabel)}<span>${s.topLabel}</span></span>
+            <span class="bracket-name">${avatarHtml(s.topLabel)}<span class="bracket-player"><span class="bracket-player-name">${s.topLabel}</span></span></span>
             ${legScores(s.topIda, s.topVuelta)}
           </div>
           <div class="bracket-team-line ${botCls}">
-            <span class="bracket-name">${avatarHtml(s.botLabel)}<span>${s.botLabel}</span></span>
+            <span class="bracket-name">${avatarHtml(s.botLabel)}<span class="bracket-player"><span class="bracket-player-name">${s.botLabel}</span></span></span>
             ${legScores(s.botIda, s.botVuelta)}
           </div>
         </div>
@@ -1041,11 +1094,11 @@
           </div>
           ${legHead}
           <div class="bracket-team-line ${finTopCls}">
-            <span class="bracket-name">${avatarHtml(fin.topLabel)}<span>${fin.topLabel}</span></span>
+            <span class="bracket-name">${avatarHtml(fin.topLabel)}<span class="bracket-player"><span class="bracket-player-name">${fin.topLabel}</span></span></span>
             ${legScores(fin.topIda, fin.topVuelta)}
           </div>
           <div class="bracket-team-line ${finBotCls}">
-            <span class="bracket-name">${avatarHtml(fin.botLabel)}<span>${fin.botLabel}</span></span>
+            <span class="bracket-name">${avatarHtml(fin.botLabel)}<span class="bracket-player"><span class="bracket-player-name">${fin.botLabel}</span></span></span>
             ${legScores(fin.botIda, fin.botVuelta)}
           </div>
         </div>
@@ -1054,11 +1107,11 @@
       container.innerHTML = `
         <div class="bracket-stage">
           <div class="bracket-stage-title">Cuartos de Final (Ida: J21 LaLiga 24 Ene 27 / Vuelta: J22 LaLiga 31 Ene 27)</div>
-          <div class="grid-2">${quartersHtml}</div>
+          <div class="bracket-grid">${quartersHtml}</div>
         </div>
         <div class="bracket-stage">
           <div class="bracket-stage-title">Semifinales (Ida: J24 LaLiga 14 Feb 27 / Vuelta: J25 LaLiga 21 Feb 27)</div>
-          <div class="grid-2">${semisHtml}</div>
+          <div class="bracket-grid">${semisHtml}</div>
         </div>
         <div class="bracket-stage">
           <div class="bracket-stage-title">Gran Final (Ida: J34 LaLiga 2 Mayo 27 / Vuelta: J35 LaLiga 9 Mayo 27)</div>
@@ -1083,6 +1136,9 @@
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        if (btn.dataset.tab === "rounds") {
+          requestAnimationFrame(scrollActiveRoundIntoView);
+        }
       });
     });
 
